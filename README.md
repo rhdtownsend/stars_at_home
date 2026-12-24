@@ -101,7 +101,7 @@ export RUSTUP_HOME="$PWD/.software/rustup"
 export CARGO_HOME="$PWD/.software/cargo"
 mkdir -p "$RUSTUP_HOME" "$CARGO_HOME"
 export PATH="$CARGO_HOME/bin:$PATH"
-curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh -s -- -y --no-modify-path --default-toolchain "$RUST_TOOLCHAIN"
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain "$RUST_TOOLCHAIN"
 rustc --version && cargo --version  # verify both work and source to .software/cargo/bin
 
 ```
@@ -114,7 +114,7 @@ Here we install [UV](https://docs.astral.sh/uv/) to help us manage python next
 export UV_INSTALL_DIR="$PWD/.software/uv-bin"
 mkdir -p "$UV_INSTALL_DIR"
 export PATH="$UV_INSTALL_DIR:$PATH"
-curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | UV_NO_MODIFY_PATH=1 sh
+curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
 
 ```
 
@@ -144,6 +144,12 @@ source "$VENV_DIR/bin/activate"
 Since these tools may need to be activated again in the future I also recommend making an activation script like so:
 
 ```sh
-cat > "$PWD/.software/activate.sh" <<EOF "$VENV_DIR/bin/activate" CARGO_HOME="$CARGO_HOME" EOF PATH="$UV_INSTALL_DIR:$PYTHON_BIN_DIR:$CARGO_HOME/bin:\$PATH" RUSTUP_HOME="$RUSTUP_HOME" UV_INSTALL_DIR="$UV_INSTALL_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR" ``` export source>
-
+cat > "$PWD/.software/activate.sh" <<EOF 
+source "$VENV_DIR/bin/activate" 
+export CARGO_HOME="$CARGO_HOME"
+export PATH="$UV_INSTALL_DIR:$PYTHON_BIN_DIR:$CARGO_HOME/bin:\$PATH"
+export RUSTUP_HOME="$RUSTUP_HOME"
+export UV_INSTALL_DIR="$UV_INSTALL_DIR"
+export UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR"
+EOF
 ```
